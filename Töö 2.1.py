@@ -28,6 +28,8 @@ Kasuta: isdigit(), if/elif/else
 
 '''
 
+#8
+
 eesnimi = input("Sisesta oma eesnimi: ")
 if eesnimi.lower() == 'juku': #"JUKU".lower() => "juku"
     print('Lähme Jukuga kinno!')
@@ -63,10 +65,10 @@ if eesnimi.lower() == 'juku': #"JUKU".lower() => "juku"
 else:
     print("Täna kinno ei minda")
 
-#2
+#9
 
 '''
-2. Pinginaabrid
+9. Pinginaabrid
 Küsi kahe inimese nimed. Kontrolli, kas mõlemad nimed koosnevad ainult tähtedest. Kui jah, teata kasutajale, kas nad on täna pinginaabrid või mitte. Kui mõnes nimes on numbreid või muid märke, kuva veateade.
 
 Otsusta ise, kuidas „pinginaabrid“ määratakse, näiteks juhuslikult või nimede algustähtede järgi.
@@ -89,9 +91,9 @@ else:
     print("Palun sisesta kehtivad nimed")
 
 
-#3
+#10
 '''
-3. Remont
+10. Remont
 Küsi ristkülikukujulise toa pikkus ja laius ning arvuta põranda pindala.
 
 Seejärel küsi, kas kasutaja soovib remonti teha. Kui vastus on jaatav, küsi ruutmeetri hind ja arvuta põranda vahetamise hind.
@@ -134,9 +136,9 @@ try:
 except ValueError:
     print('Palun sisesta kehtiv ujuvkomaarv')
 
-#4
+#1
 '''
-4. Allahindlus
+1. Allahindlus
 Küsi toote alghind. Kui alghind on üle 700 euro, arvuta hind 30% soodustusega. Muul juhul jääb hind samaks. Kuva lõplik hind kahe komakohaga.
 '''
 alghind = float(input("Sisesta toote alghind: "))
@@ -148,9 +150,9 @@ if alghind > 700:
 else:
     print('Hind jääb samaks', alghind)
 
-#5
+#4
 '''
-5. Temperatuur
+4. Temperatuur
 Küsi toatemperatuur ja teata, kas see on üle 18 kraadi (soovitatav toasoojus talvel). Temperatuur võib olla ka negatiivne või kümnendarv, seega kontrolli sisendit try/except abil.
 
 '''
@@ -203,3 +205,60 @@ elif sugu == "n" or sugu == "naine":
     print("Sinu sugu on naine.")
 else:
     print("Palun sisesta kehtiv sugu (M/N).")
+
+#19 M-koer tase 3
+'''
+
+19. M-Koer
+Matemaatiline koer saab kaks arvu ja tehte (+ - * / ** // %), aga vastab haukudes: tulemus on nii mitu korda „auh“. Tsüklit pole vaja: "auh " * tulemus. Mõtle, mida koer teeb, kui tulemus on negatiivne või kümnendarv.
+
+'''
+try:
+     arv1 = float(input("Esimene arv : "))
+     arv2 = float(input("Teine arv : "))
+     tehe = input("Sisesta tehe (+ , - , *, /, //, %,) : ")
+
+     if tehe == '+':
+         tulemus = arv1 + arv2
+     elif tehe == '-':
+         tulemus = arv1 - arv2
+     elif tehe == '*':
+         tulemus = arv1 * arv2
+     elif tehe == '/':
+         tulemus = arv1 / arv2
+     elif tehe == '//':
+         tulemus = arv1 // arv2
+     elif tehe == '%':
+         tulemus = arv1 % arv2
+     else:
+         print("Vale tehe, vali tehe nimikirjast")
+         tulemus = None
+     if tulemus != None:
+         haukumised = max(0, int(tulemus))
+         print(haukumised * "auh ")
+except ValueError:
+     print("Palun sisesta korrektne arv ja/või tehe")
+
+#2 Müük tase 1
+'''
+2. Müük
+Kasutaja sisestab toote hinna. Kui hind on kuni 10 eurot, saab ta 10% allahindlust, üle 10 euro maksvad tooted saavad 20% allahindlust. Kuva lõplik hind kahe komakohaga.
+
+'''
+
+try:
+    toote_hind = float(input("Sisesta toote hind : "))
+    if 0 < toote_hind <= 10:
+        allahindlus = toote_hind * 0.1
+        loplik_hind = toote_hind - allahindlus
+        print('Hind: ', toote_hind, ' → ', f"Lõplik hind: {loplik_hind:.2f} €")
+    elif toote_hind > 10:
+        allahindlus = toote_hind * 0.2
+        loplik_hind = toote_hind - allahindlus
+        print('Hind: ', toote_hind, ' → ', f"Lõplik hind: {loplik_hind:.2f} €")
+    else:
+        print('Hind peab olema positiivne')
+except ValueError:
+    print("Sisesta õige hind")
+
+
